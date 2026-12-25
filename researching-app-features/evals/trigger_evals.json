@@ -1,0 +1,64 @@
+{
+  "skill": "researching-app-features",
+  "purpose": "Benchmark description triggering accuracy to prevent both under-triggering and over-triggering.",
+  "should_trigger": [
+    {
+      "id": "pos-01",
+      "query": "Audit our onboarding flow in src/pages/Onboarding.tsx and tell us why users drop off before reaching the dashboard."
+    },
+    {
+      "id": "pos-02",
+      "query": "We want to add offline mode to our iOS and Android notes app. Research whether it's worth building and plan how to validate it."
+    },
+    {
+      "id": "pos-03",
+      "query": "Here are 40 App Store reviews for our budgeting app. Synthesize the pain points and prioritize what we should build next quarter."
+    },
+    {
+      "id": "pos-04",
+      "query": "Our SaaS pricing page converts at 1.8%. Diagnose UX friction, propose three options, and give us an A/B test plan."
+    },
+    {
+      "id": "pos-05",
+      "query": "Design a usability test kit and pretotype for a new one-tap invoice reminder feature—we don't have user interviews yet."
+    },
+    {
+      "id": "pos-06",
+      "query": "Review our settings screen against Apple HIG, WCAG 2.2 AA, and dark-pattern privacy standards."
+    },
+    {
+      "id": "pos-07",
+      "query": "Should we keep or sunset our legacy PDF export feature? Run a RICE and Kano check and recommend ship, defer, or cut."
+    }
+  ],
+  "should_not_trigger": [
+    {
+      "id": "neg-01",
+      "query": "Fix the TypeError: cannot read properties of undefined on line 42 of src/utils/formatDate.ts."
+    },
+    {
+      "id": "neg-02",
+      "query": "Center this submit button vertically inside the navbar using Tailwind."
+    },
+    {
+      "id": "neg-03",
+      "query": "Explain what a Sample Ratio Mismatch is in A/B testing in two sentences."
+    },
+    {
+      "id": "neg-04",
+      "query": "Refactor our Redux slice into Zustand with identical behavior."
+    },
+    {
+      "id": "neg-05",
+      "query": "What is the difference between a Switch Interview and a Diary Study?"
+    },
+    {
+      "id": "neg-06",
+      "query": "Rename the userName prop to fullName across these three React components."
+    },
+    {
+      "id": "neg-07",
+      "query": "Write a unit test for the calculateDiscount function."
+    }
+  ]
+}
