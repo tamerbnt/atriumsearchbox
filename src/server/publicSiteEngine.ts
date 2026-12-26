@@ -622,6 +622,18 @@ export async function hydratePublicSitesFromSupabase(): Promise<number> {
         }
       >;
 
+      const publishedSnapDraft =
+        r.status === 'published' &&
+        matchedPublished?.snapshot &&
+        typeof matchedPublished.snapshot === 'object' &&
+        (matchedPublished.snapshot as Record<string, unknown>).draftContent &&
+        typeof (matchedPublished.snapshot as Record<string, unknown>).draftContent === 'object'
+          ? ((matchedPublished.snapshot as Record<string, unknown>).draftContent as Record<string, unknown>)
+          : null;
+      const effectiveLiveDraft = publishedSnapDraft
+        ? { ...rawDraft, ...publishedSnapDraft }
+        : rawDraft;
+
       const record: BusinessSiteRecord = {
         id: siteId,
         accountId: String(r.account_id),
@@ -642,7 +654,7 @@ export async function hydratePublicSitesFromSupabase(): Promise<number> {
         defaultLang: (r.default_lang || 'fr') as BusinessSiteRecord['defaultLang'],
         publishedVersionId: publishedVerId || matchedPublished?.id,
         publishedVersionNumber: matchedPublished?.versionNumber,
-        draftContent: rawDraft as unknown as BusinessSiteRecord['draftContent'],
+        draftContent: effectiveLiveDraft as unknown as BusinessSiteRecord['draftContent'],
         draftUpdatedAt: String(r.draft_updated_at || r.updated_at),
         publishedAt: (r.published_at as string | null) || undefined,
         planFlags: (r.plan_flags || { allowCustomDomain: false, maxShowcaseItems: 12 }) as BusinessSiteRecord['planFlags'],
@@ -1044,6 +1056,18 @@ export async function hydrateSingleSiteFromSupabase(siteId: string): Promise<Bus
       totals.submissions += Number(ev.submissions || 0);
     }
 
+    const publishedSnapDraft =
+      r.status === 'published' &&
+      matchedPublished?.snapshot &&
+      typeof matchedPublished.snapshot === 'object' &&
+      (matchedPublished.snapshot as Record<string, unknown>).draftContent &&
+      typeof (matchedPublished.snapshot as Record<string, unknown>).draftContent === 'object'
+        ? ((matchedPublished.snapshot as Record<string, unknown>).draftContent as Record<string, unknown>)
+        : null;
+    const effectiveLiveDraft = publishedSnapDraft
+      ? { ...rawDraft, ...publishedSnapDraft }
+      : rawDraft;
+
     const record: BusinessSiteRecord = {
       id: siteId,
       accountId: String(r.account_id),
@@ -1061,7 +1085,7 @@ export async function hydrateSingleSiteFromSupabase(siteId: string): Promise<Bus
       defaultLang: (r.default_lang || 'fr') as BusinessSiteRecord['defaultLang'],
       publishedVersionId: publishedVerId || matchedPublished?.id,
       publishedVersionNumber: matchedPublished?.versionNumber,
-      draftContent: rawDraft as unknown as BusinessSiteRecord['draftContent'],
+      draftContent: effectiveLiveDraft as unknown as BusinessSiteRecord['draftContent'],
       draftUpdatedAt: String(r.draft_updated_at || r.updated_at),
       publishedAt: (r.published_at as string | null) || undefined,
       planFlags: (r.plan_flags || { allowCustomDomain: false, maxShowcaseItems: 12 }) as BusinessSiteRecord['planFlags'],

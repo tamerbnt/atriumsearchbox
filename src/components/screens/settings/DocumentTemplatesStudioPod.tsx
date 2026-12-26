@@ -4,6 +4,7 @@ import {
   ChevronDown,
   Copy,
   FileText,
+  History,
   Plus,
   QrCode,
   Save,
@@ -55,6 +56,7 @@ import { useTabTransition } from '../../../hooks/useTabTransition';
 import { TabTransitionPanel } from '../../ui/skeleton/TabTransitionPanel';
 import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import { SettingsAccordionRow } from './SettingsAccordionRow';
+import { DesignHistoryDrawer } from '../../common/design/DesignHistoryDrawer';
 
 const ACCENT_PRESETS = ['#E8643F', '#1F6F5C', '#2F4B8A', '#B7791F', '#8A3FA8', '#1F2937'];
 
@@ -112,6 +114,7 @@ export const DocumentTemplatesStudioPod: React.FC<DocumentTemplatesStudioPodProp
   const L = (en: string, fr: string, ar: string) => (isAr ? ar : isFr ? fr : en);
   const canEdit = !isViewOnly && !isReadOnlyAuditor && settingsMode === 'full';
 
+  const [historyTargetId, setHistoryTargetId] = useState<string | null>(null);
   const blueprint = getCategoryGovernanceBlueprint(currentBusiness.category);
   const ifuActive = isTaxRegimeIfu(currentBusinessConfig.fiscalProfile);
   const capabilities = useMemo(
@@ -1043,6 +1046,17 @@ export const DocumentTemplatesStudioPod: React.FC<DocumentTemplatesStudioPodProp
             </div>
 
             <div className="sticky bottom-[-24px] z-10 -mx-[var(--modal-pad,24px)] px-[var(--modal-pad,24px)] py-[var(--s4,16px)] -mb-[var(--modal-pad,24px)] bg-[var(--atr-pop)] border-t border-[var(--atr-divider)] flex items-center justify-end gap-[var(--s2,8px)]">
+              {!editorIsNew && editorTemplate?.id && (
+                <AtriumButton
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  icon={<History size={15} strokeWidth={2} aria-hidden="true" />}
+                  onClick={() => setHistoryTargetId(editorTemplate.id)}
+                >
+                  {L('History', 'Historique', 'السجل')}
+                </AtriumButton>
+              )}
               <AtriumButton
                 type="button"
                 variant="secondary"
@@ -1061,6 +1075,19 @@ export const DocumentTemplatesStudioPod: React.FC<DocumentTemplatesStudioPodProp
           </form>
         )}
       </Modal>
+      <DesignHistoryDrawer
+        open={Boolean(historyTargetId)}
+        onClose={() => setHistoryTargetId(null)}
+        businessId={currentBusiness.id}
+        surface="print_template"
+        targetId={historyTargetId || ''}
+        language={language}
+        canRestore={canEdit}
+        onRestored={() => {
+          setHistoryTargetId(null);
+          if (typeof window !== 'undefined') window.location.reload();
+        }}
+      />
     </div>
   );
 };

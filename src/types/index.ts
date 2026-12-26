@@ -8553,7 +8553,27 @@ export type PlatformApiScope =
   | 'wms:read'
   | 'bi:read'
   | 'approvals:read'
-  | 'attachments:read';
+  | 'attachments:read'
+  | 'tasks:read'
+  | 'schedule:read'
+  | 'autoid:verify'
+  | 'vertical:read'
+  | 'proposals:write'
+  | 'design:read'
+  | 'design:edit_draft'
+  | 'design:export_preview'
+  | 'design:publish_request';
+
+export type AgentAuditOutcome =
+  | 'allowed'
+  | 'denied_scope'
+  | 'denied_branch'
+  | 'denied_module'
+  | 'denied_subscription'
+  | 'rate_limited'
+  | 'invalid_input'
+  | 'conflict'
+  | 'error';
 
 export interface PlatformApiKey {
   id: string;
@@ -8562,9 +8582,12 @@ export interface PlatformApiKey {
   branchId?: string;
   label: string;
   keyPrefix: string;
+  /** Strictly server-side only; never returned by browser-facing endpoints. */
   keyHash: string;
   scopes: PlatformApiScope[];
   rateLimitPerMinute: number;
+  maskPii?: boolean;
+  presetKey?: string;
   status: 'active' | 'revoked';
   expiresAt?: string;
   lastUsedAt?: string;
@@ -8575,6 +8598,11 @@ export interface PlatformApiKey {
   updatedAt: string;
   deletedAt?: string;
 }
+
+export type PlatformApiKeyPublic = Omit<PlatformApiKey, 'keyHash'> & {
+  callsToday?: number;
+  blockedToday?: number;
+};
 
 export type PlatformWebhookEventType =
   | 'invoice.issued'
