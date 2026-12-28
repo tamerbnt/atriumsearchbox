@@ -1,0 +1,145 @@
+﻿family,verb,verb_fr,solution,q_no,problem_question,owner_gets,batch
+Customers,Attract,Attirer,A clear offer and a plan that brings the right customers,1,Your posts get likes. Where are the customers?,One clear offer and a count of customers per channel,A
+Customers,Attract,Attirer,A clear offer and a plan that brings the right customers,2,Can a stranger tell in ten seconds why to choose you?,One clear offer and a count of customers per channel,A
+Customers,Attract,Attirer,A clear offer and a plan that brings the right customers,3,How do people find you when you stop advertising?,One clear offer and a count of customers per channel,A
+Customers,Attract,Attirer,A clear offer and a plan that brings the right customers,4,Which channel brought your last ten customers?,One clear offer and a count of customers per channel,A
+Customers,Attract,Attirer,A clear offer and a plan that brings the right customers,5,Do you know what one new customer costs you?,One clear offer and a count of customers per channel,A
+Customers,Price,Fixer les prix,Prices that cover the real cost and the real value,1,Does your price cover what the work really costs?,"A cost-per-job check, a price list, a discount rule",A
+Customers,Price,Fixer les prix,Prices that cover the real cost and the real value,2,How often do you discount just to close a sale?,"A cost-per-job check, a price list, a discount rule",A
+Customers,Price,Fixer les prix,Prices that cover the real cost and the real value,3,How many jobs lost money because the quote was too low?,"A cost-per-job check, a price list, a discount rule",A
+Customers,Price,Fixer les prix,Prices that cover the real cost and the real value,4,Why are you worth more than the cheapest competitor?,"A cost-per-job check, a price list, a discount rule",A
+Customers,Price,Fixer les prix,Prices that cover the real cost and the real value,5,When did you last raise your prices?,"A cost-per-job check, a price list, a discount rule",A
+Customers,Win,Convaincre,A simple path from enquiry to sale,1,How fast do you answer a new enquiry?,"A reply rule, a follow-up routine, a short sales script",A
+Customers,Win,Convaincre,A simple path from enquiry to sale,2,"How many enquiries become sales, and why not the rest?","A reply rule, a follow-up routine, a short sales script",A
+Customers,Win,Convaincre,A simple path from enquiry to sale,3,Who follows up a quote that gets no reply?,"A reply rule, a follow-up routine, a short sales script",A
+Customers,Win,Convaincre,A simple path from enquiry to sale,4,Can a customer buy or book without calling you?,"A reply rule, a follow-up routine, a short sales script",A
+Customers,Win,Convaincre,A simple path from enquiry to sale,5,What do you say when someone says it's too expensive?,"A reply rule, a follow-up routine, a short sales script",A
+Customers,Keep,Fidéliser,Customers who return and recommend,1,"How many customers left last month, and why?","A customer list, a win-back routine, a complaint routine",A
+Customers,Keep,Fidéliser,Customers who return and recommend,2,"Who answers a complaint, and how fast?","A customer list, a win-back routine, a complaint routine",A
+Customers,Keep,Fidéliser,Customers who return and recommend,3,What do your reviews say?,"A customer list, a win-back routine, a complaint routine",A
+Customers,Keep,Fidéliser,Customers who return and recommend,4,How do you thank a loyal customer?,"A customer list, a win-back routine, a complaint routine",A
+Customers,Keep,Fidéliser,Customers who return and recommend,5,Do you know your 20 best customers by name?,"A customer list, a win-back routine, a complaint routine",A
+Customers,Stand out,Se démarquer,Be chosen for more than price,1,What do customers get from you that they can't get next door?,"A positioning line, proof points, a stop-competing-on list",B
+Customers,Stand out,Se démarquer,Be chosen for more than price,2,What happens when a competitor copies your offer?,"A positioning line, proof points, a stop-competing-on list",B
+Customers,Stand out,Se démarquer,Be chosen for more than price,3,Do you win on price alone?,"A positioning line, proof points, a stop-competing-on list",B
+Customers,Stand out,Se démarquer,Be chosen for more than price,4,What would make customers pay more?,"A positioning line, proof points, a stop-competing-on list",B
+Customers,Renew,Renouveler,An offer that stays fresh,1,When did you last launch something new?,An idea-testing routine and a refresh calendar,B
+Customers,Renew,Renouveler,An offer that stays fresh,2,What have customers stopped asking for?,An idea-testing routine and a refresh calendar,B
+Customers,Renew,Renouveler,An offer that stays fresh,3,What does a competitor do now that you don't?,An idea-testing routine and a refresh calendar,B
+Customers,Renew,Renouveler,An offer that stays fresh,4,How do you test an idea before spending on it?,An idea-testing routine and a refresh calendar,B
+Customers,Ship,Expédier,Online orders that arrive and stay sold,1,How many cash-on-delivery orders were refused or returned?,"A delivery cost sheet, a return rule, order tracking",B
+Customers,Ship,Expédier,Online orders that arrive and stay sold,2,How long from order to delivery?,"A delivery cost sheet, a return rule, order tracking",B
+Customers,Ship,Expédier,Online orders that arrive and stay sold,3,How do you handle returns and complaints?,"A delivery cost sheet, a return rule, order tracking",B
+Customers,Ship,Expédier,Online orders that arrive and stay sold,4,Do you know what delivery costs per order?,"A delivery cost sheet, a return rule, order tracking",B
+Money,Diagnose,Diagnostiquer,Know where every dinar goes,1,Sales went up. Why is there still no money left?,A ranked list of leaks and a one-page profit sheet,A
+Money,Diagnose,Diagnostiquer,Know where every dinar goes,2,"Do you know last month's profit, to the dinar?",A ranked list of leaks and a one-page profit sheet,A
+Money,Diagnose,Diagnostiquer,Know where every dinar goes,3,Do you mix your own money with the business's?,A ranked list of leaks and a one-page profit sheet,A
+Money,Diagnose,Diagnostiquer,Know where every dinar goes,4,Which products or customers lose you money?,A ranked list of leaks and a one-page profit sheet,A
+Money,Diagnose,Diagnostiquer,Know where every dinar goes,5,What are your fixed costs each month?,A ranked list of leaks and a one-page profit sheet,A
+Money,Collect,Encaisser,"Get paid on time, every time",1,"Who owes you money, and since when?","An overdue list, a deposit rule, a collection routine",A
+Money,Collect,Encaisser,"Get paid on time, every time",2,Customers pay in 60 days while suppliers want 15. Who covers the gap?,"An overdue list, a deposit rule, a collection routine",A
+Money,Collect,Encaisser,"Get paid on time, every time",3,Do you invoice on the day of the sale?,"An overdue list, a deposit rule, a collection routine",A
+Money,Collect,Encaisser,"Get paid on time, every time",4,Do you take a deposit before you start?,"An overdue list, a deposit rule, a collection routine",A
+Money,Collect,Encaisser,"Get paid on time, every time",5,What happens when someone doesn't pay?,"An overdue list, a deposit rule, a collection routine",A
+Money,Buy,Acheter,Stock and suppliers that don't strangle your cash,1,How much cash is sitting on a shelf?,"A stock review, a second-supplier list, a reorder rule",A
+Money,Buy,Acheter,Stock and suppliers that don't strangle your cash,2,What happens if your main supplier fails or raises prices?,"A stock review, a second-supplier list, a reorder rule",A
+Money,Buy,Acheter,Stock and suppliers that don't strangle your cash,3,Do you order from numbers or from feeling?,"A stock review, a second-supplier list, a reorder rule",A
+Money,Buy,Acheter,Stock and suppliers that don't strangle your cash,4,Do you compare supplier prices?,"A stock review, a second-supplier list, a reorder rule",A
+Money,Buy,Acheter,Stock and suppliers that don't strangle your cash,5,How much stock expires or goes unsold?,"A stock review, a second-supplier list, a reorder rule",A
+Money,Budget,Budgétiser,A plan for your money before it's spent,1,Do you know next month's cash today?,"A 12-week cash forecast, a break-even number, an owner-pay rule",A
+Money,Budget,Budgétiser,A plan for your money before it's spent,2,How many months could you survive on your cash?,"A 12-week cash forecast, a break-even number, an owner-pay rule",A
+Money,Budget,Budgétiser,A plan for your money before it's spent,3,"What do you pay yourself, and is it planned?","A 12-week cash forecast, a break-even number, an owner-pay rule",A
+Money,Budget,Budgétiser,A plan for your money before it's spent,4,What is your monthly break-even point?,"A 12-week cash forecast, a break-even number, an owner-pay rule",A
+Money,Budget,Budgétiser,A plan for your money before it's spent,5,Do you have a buffer for a bad month?,"A 12-week cash forecast, a break-even number, an owner-pay rule",A
+Money,Guard,Sécuriser,Stop cash and stock from leaking unseen,1,"Who counts the cash, and who checks the count?","A blind-count routine, split duties, a stock-count calendar",B
+Money,Guard,Sécuriser,Stop cash and stock from leaking unseen,2,"Does one person handle orders, cash, and the books?","A blind-count routine, split duties, a stock-count calendar",B
+Money,Guard,Sécuriser,Stop cash and stock from leaking unseen,3,"Do you know this month's stock loss, in dinars?","A blind-count routine, split duties, a stock-count calendar",B
+Money,Guard,Sécuriser,Stop cash and stock from leaking unseen,4,"Who can cancel, refund, or discount a sale without approval?","A blind-count routine, split duties, a stock-count calendar",B
+Money,Negotiate,Négocier,"Better terms with suppliers, landlords and clients",1,When did you last renegotiate a supplier's price or terms?,"A negotiation brief, an alternatives list, a terms checklist",B
+Money,Negotiate,Négocier,"Better terms with suppliers, landlords and clients",2,Do you accept the first offer from a landlord or client?,"A negotiation brief, an alternatives list, a terms checklist",B
+Money,Negotiate,Négocier,"Better terms with suppliers, landlords and clients",3,Do you know your alternatives before you negotiate?,"A negotiation brief, an alternatives list, a terms checklist",B
+Money,Negotiate,Négocier,"Better terms with suppliers, landlords and clients",4,Do you set payment terms or just accept them?,"A negotiation brief, an alternatives list, a terms checklist",B
+Money,Fund,Financer,Pay for growth from the right source,1,"How do you pay for growth: savings, supplier credit, or a loan?","A funding-need estimate, an options list, a pay-back check",B
+Money,Fund,Financer,Pay for growth from the right source,2,How much funding does the business really need?,"A funding-need estimate, an options list, a pay-back check",B
+Money,Fund,Financer,Pay for growth from the right source,3,Have you looked at the public support schemes that might fit you?,"A funding-need estimate, an options list, a pay-back check",B
+Money,Fund,Financer,Pay for growth from the right source,4,"Do you borrow for things that pay back, or to cover gaps?","A funding-need estimate, an options list, a pay-back check",B
+Owner and people,Reorganise,Réorganiser,"A business that runs by routine, not by you",1,"If you stayed home for two weeks, who would run it?","Roles, routines, a handover sheet",A
+Owner and people,Reorganise,Réorganiser,"A business that runs by routine, not by you",2,Where does work get stuck between order and delivery?,"Roles, routines, a handover sheet",A
+Owner and people,Reorganise,Réorganiser,"A business that runs by routine, not by you",3,Why does the same mistake keep coming back?,"Roles, routines, a handover sheet",A
+Owner and people,Reorganise,Réorganiser,"A business that runs by routine, not by you",4,Who decides when you're not there?,"Roles, routines, a handover sheet",A
+Owner and people,Reorganise,Réorganiser,"A business that runs by routine, not by you",5,What breaks if your best employee leaves tomorrow?,"Roles, routines, a handover sheet",A
+Owner and people,Delegate,Déléguer,"Hand over the outcome, not the steps",1,How many hours this week went to urgent problems?,A delegation list and what-done-looks-like briefs,A
+Owner and people,Delegate,Déléguer,"Hand over the outcome, not the steps",2,Which tasks can truly only you do?,A delegation list and what-done-looks-like briefs,A
+Owner and people,Delegate,Déléguer,"Hand over the outcome, not the steps",3,Do you recheck everything your team does?,A delegation list and what-done-looks-like briefs,A
+Owner and people,Delegate,Déléguer,"Hand over the outcome, not the steps",4,What would you do with ten free hours?,A delegation list and what-done-looks-like briefs,A
+Owner and people,Delegate,Déléguer,"Hand over the outcome, not the steps",5,What stops you from handing a task over?,A delegation list and what-done-looks-like briefs,A
+Owner and people,Train,Former,Skills that stay when people leave,1,Does your team know what done looks like?,"Checklists, a first-two-weeks plan, written answers, a backup per job",A
+Owner and people,Train,Former,Skills that stay when people leave,2,What does a new hire do on day one?,"Checklists, a first-two-weeks plan, written answers, a backup per job",A
+Owner and people,Train,Former,Skills that stay when people leave,3,How many times a day do you answer the same question?,"Checklists, a first-two-weeks plan, written answers, a backup per job",A
+Owner and people,Train,Former,Skills that stay when people leave,4,When did your team last learn something new?,"Checklists, a first-two-weeks plan, written answers, a backup per job",A
+Owner and people,Train,Former,Skills that stay when people leave,5,Who can do each job when someone is absent?,"Checklists, a first-two-weeks plan, written answers, a backup per job",A
+Owner and people,Hire,Recruter,"The right people, kept",1,"Who left this year, and what did it cost you?","Role sheets, a hiring checklist, weekly performance numbers",A
+Owner and people,Hire,Recruter,"The right people, kept",2,Do you hire on a feeling or a written role?,"Role sheets, a hiring checklist, weekly performance numbers",A
+Owner and people,Hire,Recruter,"The right people, kept",3,How do you know a team member is doing well?,"Role sheets, a hiring checklist, weekly performance numbers",A
+Owner and people,Hire,Recruter,"The right people, kept",4,How do you reward good work?,"Role sheets, a hiring checklist, weekly performance numbers",A
+Owner and people,Hire,Recruter,"The right people, kept",5,Do your people know how they can earn more or grow?,"Role sheets, a hiring checklist, weekly performance numbers",A
+Owner and people,Align,Aligner,Partners and family pulling the same way,1,"Do you and your partner agree where the business is going, in writing?","A partner agreement outline, decision rights, a meeting rhythm",B
+Owner and people,Align,Aligner,Partners and family pulling the same way,2,"Who decides what, and who has the last word?","A partner agreement outline, decision rights, a meeting rhythm",B
+Owner and people,Align,Aligner,Partners and family pulling the same way,3,"How are profits and pay split, and was it ever written down?","A partner agreement outline, decision rights, a meeting rhythm",B
+Owner and people,Align,Aligner,Partners and family pulling the same way,4,What happens if one of you wants out?,"A partner agreement outline, decision rights, a meeting rhythm",B
+Owner and people,Hand down,Transmettre,A plan for who runs it next,1,Who runs this business in five years?,"A succession plan, a knowledge-transfer list, an absence plan",B
+Owner and people,Hand down,Transmettre,A plan for who runs it next,2,What does the next person need to know that only you know?,"A succession plan, a knowledge-transfer list, an absence plan",B
+Owner and people,Hand down,Transmettre,A plan for who runs it next,3,Have you told your family and your team the plan?,"A succession plan, a knowledge-transfer list, an absence plan",B
+Owner and people,Hand down,Transmettre,A plan for who runs it next,4,What happens if you can't work for six months?,"A succession plan, a knowledge-transfer list, an absence plan",B
+Owner and people,Decide,Décider,"Decisions by numbers, not by mood",1,How do you decide on a big spend: numbers or feeling?,"A decision rule, spending limits, a weekly decision meeting",B
+Owner and people,Decide,Décider,"Decisions by numbers, not by mood",2,How many decisions last week could someone else have made?,"A decision rule, spending limits, a weekly decision meeting",B
+Owner and people,Decide,Décider,"Decisions by numbers, not by mood",3,When did you last stop a project that wasn't working?,"A decision rule, spending limits, a weekly decision meeting",B
+Owner and people,Decide,Décider,"Decisions by numbers, not by mood",4,What do you do when you're stressed and must choose?,"A decision rule, spending limits, a weekly decision meeting",B
+Owner and people,Rest,Se ménager,An owner who can step away,1,When did you last take a full day off?,"A time plan, protected hours, a backup person",B
+Owner and people,Rest,Se ménager,An owner who can step away,2,How many hours do you work in a normal week?,"A time plan, protected hours, a backup person",B
+Owner and people,Rest,Se ménager,An owner who can step away,3,What happens to the business when you're ill?,"A time plan, protected hours, a backup person",B
+Owner and people,Rest,Se ménager,An owner who can step away,4,What would you change if you had to work half the time?,"A time plan, protected hours, a backup person",B
+Systems and growth,Connect,Relier,"One system, one set of numbers",1,Which of your three tools has the real number?,"One system, a weekly review, a morning view",A
+Systems and growth,Connect,Relier,"One system, one set of numbers",2,How many times do you type the same data twice?,"One system, a weekly review, a morning view",A
+Systems and growth,Connect,Relier,"One system, one set of numbers",3,"When someone is absent, can anyone else find the information?","One system, a weekly review, a morning view",A
+Systems and growth,Connect,Relier,"One system, one set of numbers",4,Do you review your numbers every week?,"One system, a weekly review, a morning view",A
+Systems and growth,Connect,Relier,"One system, one set of numbers",5,Do you learn about problems today or a month later?,"One system, a weekly review, a morning view",A
+Systems and growth,Anticipate,Anticiper,See the slow months before they arrive,1,What happens when your slow months arrive?,"A seasonal plan, early-warning signs, a customer-concentration check",A
+Systems and growth,Anticipate,Anticiper,See the slow months before they arrive,2,Do you track signs that sales will drop?,"A seasonal plan, early-warning signs, a customer-concentration check",A
+Systems and growth,Anticipate,Anticiper,See the slow months before they arrive,3,What would you do if a bigger competitor opened next door?,"A seasonal plan, early-warning signs, a customer-concentration check",A
+Systems and growth,Anticipate,Anticiper,See the slow months before they arrive,4,What is your plan if a key customer leaves?,"A seasonal plan, early-warning signs, a customer-concentration check",A
+Systems and growth,Anticipate,Anticiper,See the slow months before they arrive,5,Do one or two customers make up most of your sales?,"A seasonal plan, early-warning signs, a customer-concentration check",A
+Systems and growth,Grow,Développer,Grow what makes money and stop what doesn't,1,Which of your offers actually makes money?,"A focus decision, a branch template, a two-year plan",A
+Systems and growth,Grow,Développer,Grow what makes money and stop what doesn't,2,You opened a second branch: which one is winning?,"A focus decision, a branch template, a two-year plan",A
+Systems and growth,Grow,Développer,Grow what makes money and stop what doesn't,3,"Is growth asking for more stock, people, and cash than you can handle?","A focus decision, a branch template, a two-year plan",A
+Systems and growth,Grow,Développer,Grow what makes money and stop what doesn't,4,What is your written plan for the next two years?,"A focus decision, a branch template, a two-year plan",A
+Systems and growth,Grow,Développer,Grow what makes money and stop what doesn't,5,"If you could keep only three things, which would they be?","A focus decision, a branch template, a two-year plan",A
+Systems and growth,Protect,Protéger,Keep what you've built safe,1,"If your phone were lost today, what would you lose?","A backup plan, an access list, a document folder, written agreements",A
+Systems and growth,Protect,Protéger,Keep what you've built safe,2,Who has access to your accounts and numbers?,"A backup plan, an access list, a document folder, written agreements",A
+Systems and growth,Protect,Protéger,Keep what you've built safe,3,Are your documents in order if someone asks today?,"A backup plan, an access list, a document folder, written agreements",A
+Systems and growth,Protect,Protéger,Keep what you've built safe,4,What happens to your records if your computer fails?,"A backup plan, an access list, a document folder, written agreements",A
+Systems and growth,Protect,Protéger,Keep what you've built safe,5,What happens when a customer or employee disputes something?,"A backup plan, an access list, a document folder, written agreements",A
+Systems and growth,Fill,Remplir,Sell the hours and seats you already pay for,1,"How many hours, chairs, tables, or machines sat empty last week?","A capacity map, a no-show rule, an off-peak offer",B
+Systems and growth,Fill,Remplir,Sell the hours and seats you already pay for,2,Which slots are always full and which always empty?,"A capacity map, a no-show rule, an off-peak offer",B
+Systems and growth,Fill,Remplir,Sell the hours and seats you already pay for,3,How many appointments or orders were no-shows?,"A capacity map, a no-show rule, an off-peak offer",B
+Systems and growth,Fill,Remplir,Sell the hours and seats you already pay for,4,Do you price peak and slow times differently?,"A capacity map, a no-show rule, an off-peak offer",B
+Systems and growth,Deliver,Livrer,Work done right the first time,1,How many jobs did you do twice last month?,"A quality checklist, a rework log, a promised-time rule",B
+Systems and growth,Deliver,Livrer,Work done right the first time,2,How often do you miss the promised time?,"A quality checklist, a rework log, a promised-time rule",B
+Systems and growth,Deliver,Livrer,Work done right the first time,3,Who checks the work before the customer sees it?,"A quality checklist, a rework log, a promised-time rule",B
+Systems and growth,Deliver,Livrer,Work done right the first time,4,What do customers say right after delivery?,"A quality checklist, a rework log, a promised-time rule",B
+Systems and growth,Maintain,Entretenir,Machines and premises that don't fail without warning,1,How many hours did a machine or vehicle stand still last month?,"A maintenance calendar, a downtime log, a spare-parts list",B
+Systems and growth,Maintain,Entretenir,Machines and premises that don't fail without warning,2,"Is maintenance scheduled, or do you wait for a breakdown?","A maintenance calendar, a downtime log, a spare-parts list",B
+Systems and growth,Maintain,Entretenir,Machines and premises that don't fail without warning,3,Do you know repair cost per machine?,"A maintenance calendar, a downtime log, a spare-parts list",B
+Systems and growth,Maintain,Entretenir,Machines and premises that don't fail without warning,4,Who owns the spare-parts list?,"A maintenance calendar, a downtime log, a spare-parts list",B
+Systems and growth,Formalise,Formaliser,Papers ready when anyone asks (with your accountant),1,Do you issue an invoice for every sale?,"An invoice habit, contract templates, an accountant checklist",B
+Systems and growth,Formalise,Formaliser,Papers ready when anyone asks (with your accountant),2,Are contracts written and signed by both sides?,"An invoice habit, contract templates, an accountant checklist",B
+Systems and growth,Formalise,Formaliser,Papers ready when anyone asks (with your accountant),3,Could your accountant produce your accounts today?,"An invoice habit, contract templates, an accountant checklist",B
+Systems and growth,Formalise,Formaliser,Papers ready when anyone asks (with your accountant),4,Which obligations are you unsure about?,"An invoice habit, contract templates, an accountant checklist",B
+Systems and growth,Coordinate,Coordonner,Instructions that don't get lost in chats,1,How many orders got lost in a WhatsApp group this month?,"One channel per job, a daily briefing, instruction templates",B
+Systems and growth,Coordinate,Coordonner,Instructions that don't get lost in chats,2,Where do instructions live: in messages or in a system?,"One channel per job, a daily briefing, instruction templates",B
+Systems and growth,Coordinate,Coordonner,Instructions that don't get lost in chats,3,Do all branches get the same information at the same time?,"One channel per job, a daily briefing, instruction templates",B
+Systems and growth,Coordinate,Coordonner,Instructions that don't get lost in chats,4,How long do decisions wait for your reply?,"One channel per job, a daily briefing, instruction templates",B
+Systems and growth,Locate,Implanter,Rent and space that fit the work,1,Does your rent fit what the space earns?,"A rent-to-sales check, a layout review, a site decision",B
+Systems and growth,Locate,Implanter,Rent and space that fit the work,2,How many customers find you because of your location?,"A rent-to-sales check, a layout review, a site decision",B
+Systems and growth,Locate,Implanter,Rent and space that fit the work,3,Is your space arranged for the work or just full?,"A rent-to-sales check, a layout review, a site decision",B
+Systems and growth,Locate,Implanter,Rent and space that fit the work,4,Could a smaller or second site earn more?,"A rent-to-sales check, a layout review, a site decision",B
