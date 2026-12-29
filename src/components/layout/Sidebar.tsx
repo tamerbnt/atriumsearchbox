@@ -32,6 +32,7 @@ import {
   Edit3,
   Archive,
   ArchiveRestore,
+  FlaskConical,
 } from 'lucide-react';
 import { renderCategoryScreenIcon } from '../common/CategoryScreenIcon';
 import {
@@ -462,12 +463,14 @@ const SidebarInner: React.FC<SidebarProps> = ({
       'tasks',
       'website',
       'bi_reports',
+      'operations_controls',
     ]);
     const GESTION_ORDER: Record<string, number> = {
       history: 1,
       tasks: 2,
       website: 3,
       bi_reports: 4,
+      operations_controls: 5,
     };
 
     const OPS_GROUP_LABELS: Record<string, { fr: string; en: string; ar: string }> = {
@@ -841,9 +844,52 @@ const SidebarInner: React.FC<SidebarProps> = ({
       ? 'Changer de commerce ou succursale'
       : 'Switch business or branch';
 
+  const isDevBuild = Boolean(import.meta.env.DEV);
+  const isReviewStudioActive = activeScreen === 'restructuring_review';
+  const reviewStudioLabel =
+    language === 'ar'
+      ? 'استوديو المراجعة'
+      : language === 'fr'
+      ? 'Studio de revue'
+      : 'Review Studio';
+
   const footerContent = useMemo(
     () => (
       <>
+        {isDevBuild && (
+          <button
+            type="button"
+            data-sq="bar-ctl"
+            data-sq-border="solid"
+            onClick={() => setScreen('restructuring_review' as ActiveScreen)}
+            title={`${reviewStudioLabel} (Dev)`}
+            aria-label={`${reviewStudioLabel} (Dev)`}
+            aria-current={isReviewStudioActive ? 'page' : undefined}
+            className={`w-full flex items-center gap-[8px] px-[8px] py-[6px] mb-[6px] rounded-[8px] border text-left rtl:text-right cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2 ${
+              isReviewStudioActive
+                ? 'border-[var(--ax-c1,var(--rail-ict))] bg-white/15 text-[var(--rail-ict)]'
+                : 'border-dashed border-white/20 bg-white/5 text-[var(--rail-ict)] hover:bg-white/10'
+            }`}
+          >
+            <span className="inline-flex items-center justify-center w-7 h-7 rounded-[6px] shrink-0 bg-white/10">
+              <FlaskConical size={15} strokeWidth={2} aria-hidden="true" />
+            </span>
+            <span
+              className="flex-1 min-w-0 flex flex-col"
+              style={{
+                opacity: 'clamp(0, (var(--open, 1) - 0.36) * 2.5, 1)',
+                fontFamily: "var(--font-sidebar, 'Allo', sans-serif)",
+              }}
+            >
+              <span className="text-[12.5px] font-semibold leading-[15px] text-[var(--rail-ict)] truncate whitespace-nowrap">
+                {reviewStudioLabel}
+              </span>
+              <span className="text-[10px] font-normal leading-[12px] text-[var(--rail-ic)] truncate whitespace-nowrap">
+                32 verbs · 16 categories
+              </span>
+            </span>
+          </button>
+        )}
         <SidebarMembershipCard />
         <button
           ref={clientSwitcherRef}
@@ -904,6 +950,9 @@ const SidebarInner: React.FC<SidebarProps> = ({
       cardBranding.brandHex,
       cardBranding.logoHasTransparency,
       currentBusiness?.logoUrl,
+      isDevBuild,
+      isReviewStudioActive,
+      reviewStudioLabel,
     ]
   );
 

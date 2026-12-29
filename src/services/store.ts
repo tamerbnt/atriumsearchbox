@@ -7129,6 +7129,114 @@ export function loginWithPinAction(pin: string) {
   };
 }
 
+/**
+ * Dev-only client session entry so local preview testing can bypass auth/onboarding.
+ * Statically disabled in production builds (`import.meta.env.DEV === false`).
+ */
+export function devBypassAuthAction(targetScreen?: ActiveScreen) {
+  if (!import.meta.env.DEV) {
+    return { success: false as const };
+  }
+  const ownerCandidate =
+    globalState.staff.find(
+      (s) => s.roleRank >= 4 && s.status !== 'frozen' && s.status !== 'terminated'
+    ) ||
+    globalState.staff.find((s) => s.status !== 'frozen' && s.status !== 'terminated') ||
+    globalState.staff[0];
+
+  const existingBiz =
+    globalState.businesses.find((b) => b.id === globalState.currentBusinessId) ||
+    globalState.businesses.find((b) => b.isActive !== false && !b.archivedAt) ||
+    globalState.businesses[0] ||
+    null;
+
+  const devBiz: Business = existingBiz || {
+    id: 'biz-dev-preview',
+    accountId: globalState.account?.id || 'acc-dev-preview',
+    category: 'pos_inventory',
+    name: 'Atrium Dev Preview',
+    displayName: 'Atrium Dev Preview',
+    isActive: true,
+    defaultBranchId: 'br-dev-preview',
+    createdAt: new Date().toISOString(),
+  };
+
+  const existingBr =
+    globalState.branches.find(
+      (br) => br.id === globalState.currentBranchId && br.businessId === devBiz.id
+    ) ||
+    globalState.branches.find((br) => br.businessId === devBiz.id && br.isMainBranch) ||
+    globalState.branches.find((br) => br.businessId === devBiz.id) ||
+    null;
+
+  const devBranch: Branch = existingBr || {
+    id: 'br-dev-preview',
+    accountId: devBiz.accountId,
+    businessId: devBiz.id,
+    name: 'Main Branch',
+    code: 'MAIN',
+    city: 'Algiers',
+    isMainBranch: true,
+    isActive: true,
+    createdAt: new Date().toISOString(),
+  };
+
+  const nextBusinesses = existingBiz ? globalState.businesses : [devBiz];
+  const nextBranches = existingBr ? globalState.branches : [...globalState.branches, devBranch];
+
+  const user: CurrentUser = ownerCandidate
+    ? {
+        id: ownerCandidate.id,
+        fullName: ownerCandidate.fullName,
+        email: ownerCandidate.email,
+        phoneNumber: ownerCandidate.phoneNumber || undefined,
+        role: ownerCandidate.role || 'Owner',
+        roleRank: Math.max(ownerCandidate.roleRank || 0, 5),
+        avatar: ownerCandidate.avatarUrl,
+        avatarId: ownerCandidate.avatarId,
+        branchId: ownerCandidate.facilityId || devBranch.id,
+        pinCode: ownerCandidate.pinCode,
+      }
+    : {
+        id: 'dev-preview-owner',
+        fullName: 'Dev Preview Owner',
+        email: 'dev@local.preview',
+        role: 'Owner',
+        roleRank: 5,
+        branchId: devBranch.id,
+      };
+
+  liveLastActivityMs = Date.now();
+  const nextStateDraft: AppState = {
+    ...globalState,
+    businesses: nextBusinesses,
+    branches: nextBranches,
+    currentBusinessId: devBiz.id,
+    currentBranchId: devBranch.id,
+    currentUser: user,
+    isAuthenticated: true,
+    isOnboardingOpen: false,
+    isFastSwitchOpen: false,
+    requiresPasswordSetup: false,
+    pendingInvite: null,
+    pendingLoginSpaceSelection: null,
+    sessionLockState: {
+      isLocked: false,
+      lastActivityAtMs: liveLastActivityMs,
+    },
+    ...resolveSubRolesForUserGlobal(user),
+  };
+  globalState = {
+    ...nextStateDraft,
+    activeScreen: targetScreen || resolveLandingScreenForState(nextStateDraft),
+  };
+  syncResolvedMotionTierFromGlobalState();
+  syncResolvedSoundPrefFromGlobalState();
+  syncResolvedTooltipsPrefFromGlobalState();
+  notify();
+  return { success: true as const, user };
+}
+
 export { getCategoryTerminology };
 
 const pendingStaffSyncPromises = new Map<string, Promise<StaffWriteResult>>();

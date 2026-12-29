@@ -30,8 +30,10 @@ const SHARED_SCREEN_TITLES: Record<string, LocalizedLabel> = {
   tasks: L('Tasks', 'Tâches', 'المهام'),
   website: L('Website', 'Site Web', 'الموقع'),
   bi_reports: L('Reports', 'Rapports', 'التقارير'),
+  operations_controls: L('Controls', 'Contrôles', 'الرقابة'),
   settings: L('Settings', 'Paramètres', 'الإعدادات'),
   preferences: L('Preferences', 'Préférences', 'التفضيلات'),
+  restructuring_review: L('Review Studio', 'Studio de revue', 'استوديو المراجعة'),
 };
 
 const WEBSITE_INBOX_TITLE: LocalizedLabel = L('Signups', 'Inscriptions', 'التسجيلات');

@@ -16,6 +16,7 @@ import {
   toggleFocusModeAction,
   setFocusModeAction,
   loginWithPinAction,
+  devBypassAuthAction,
   logoutAction,
   cancelPendingLoginSpaceSelectionAction,
   completeCloudSpaceLoginAction,
@@ -156,6 +157,8 @@ import {
   SettingsScreen,
   CategoryHomeView,
   DashboardCatalogScreen,
+  RestructuringReviewStudio,
+  OperationsControlsScreen,
   FreelanceDashboardView,
   FreelanceClientsView,
   FreelanceDeliverablesView,
@@ -525,6 +528,26 @@ export default function App() {
       setHasEnteredWorkspace(false);
     }
   }, [isAuthenticated]);
+
+  const handleDevEnterWorkspace = useCallback((targetScreen?: 'restructuring_review') => {
+    if (!import.meta.env.DEV) return;
+    const res = devBypassAuthAction(targetScreen);
+    if (res.success) {
+      setIsIntroActive(false);
+      setIsBootIntroPending(false);
+      setHasEnteredWorkspace(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!import.meta.env.DEV || typeof window === 'undefined') return;
+    const devParam = new URLSearchParams(window.location.search).get('dev');
+    if (devParam === 'review') {
+      handleDevEnterWorkspace('restructuring_review');
+    } else if (devParam === 'app' || devParam === '1') {
+      handleDevEnterWorkspace();
+    }
+  }, [handleDevEnterWorkspace]);
 
   // Unified store-driven visibility for Onboarding vs Bon retour (returning_play)
   const hasRootSpaceSelection = Boolean(
@@ -1251,15 +1274,21 @@ export default function App() {
     [canonicalCategory, effectiveRole, activeScreen]
   );
 
+  const isDevRuntime = Boolean(import.meta.env.DEV);
+
   const isRouteAllowed = useMemo(() => {
     const screenForAccessCheck = activeScreen === 'analytics' ? resolvedScreen : activeScreen;
-    return canAccessRoute(canonicalCategory, permissionState, screenForAccessCheck);
-  }, [canonicalCategory, permissionState, activeScreen, resolvedScreen]);
+    return canAccessRoute(canonicalCategory, permissionState, screenForAccessCheck, {
+      isDev: isDevRuntime,
+    });
+  }, [canonicalCategory, permissionState, activeScreen, resolvedScreen, isDevRuntime]);
 
   const activeScreenAccessMode = useMemo(
     () =>
-      getScreenAccessMode(canonicalCategory, permissionState, resolvedScreen),
-    [canonicalCategory, permissionState, resolvedScreen]
+      getScreenAccessMode(canonicalCategory, permissionState, resolvedScreen, {
+        isDev: isDevRuntime,
+      }),
+    [canonicalCategory, permissionState, resolvedScreen, isDevRuntime]
   );
 
   // Plan-aware app-open Upgrade Modal orchestrator with First-Run Guide priority gate
@@ -1824,6 +1853,8 @@ export default function App() {
     if (
       resolvedScreen === 'home' ||
       resolvedScreen === 'chart_catalog' ||
+      resolvedScreen === 'restructuring_review' ||
+      resolvedScreen === 'operations_controls' ||
       resolvedScreen === 'settings' ||
       resolvedScreen === 'preferences' ||
       resolvedScreen === 'pm_dir_dashboard' ||
@@ -1879,6 +1910,18 @@ export default function App() {
   const renderActiveScreen = () => {
     if (!isRouteAllowed) {
       return renderRestrictedFallback();
+    }
+
+    if (resolvedScreen === 'restructuring_review') {
+      return isDevRuntime ? <RestructuringReviewStudio /> : renderRestrictedFallback();
+    }
+
+    if (resolvedScreen === 'operations_controls') {
+      return <OperationsControlsScreen />;
+    }
+
+    if (resolvedScreen === 'chart_catalog') {
+      return isDevRuntime ? <DashboardCatalogScreen /> : renderRestrictedFallback();
     }
 
     if (resolvedScreen === 'preferences') {
@@ -3174,6 +3217,31 @@ export default function App() {
         />
       )}
 
+      {isDevRuntime && (isIntroActive || showPowerOnboarding || !isAuthenticated) && (
+        <div
+          data-dev-auth-bypass="true"
+          className="fixed bottom-4 end-4 z-[140] flex items-center gap-2 rounded-[12px] border border-white/20 bg-[#171412]/92 px-3 py-2 text-[#F5EFE9] shadow-2xl backdrop-blur-md"
+        >
+          <span className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#FF9B71] pe-1">
+            Dev Mode
+          </span>
+          <button
+            type="button"
+            onClick={() => handleDevEnterWorkspace()}
+            className="px-3 py-1.5 rounded-[7px] border border-white/20 bg-white/10 hover:bg-white/20 text-[12px] font-medium whitespace-nowrap cursor-pointer transition-colors"
+          >
+            Enter App
+          </button>
+          <button
+            type="button"
+            onClick={() => handleDevEnterWorkspace('restructuring_review')}
+            className="px-3 py-1.5 rounded-[7px] bg-[#CF5A2E] hover:bg-[#b84e26] text-white text-[12px] font-semibold whitespace-nowrap cursor-pointer transition-colors"
+          >
+            Open Review Studio
+          </button>
+        </div>
+      )}
+
       {isIntroActive && isBootIntroPending && !showPowerOnboarding && !requiresPasswordSetup && !pendingInvite && !hasRootSpaceSelection ? (
         <div className="min-h-dvh w-full bg-[#0C0A09]" />
       ) : isSupabaseConfigured() && requiresPasswordSetup ? (
@@ -3329,7 +3397,8 @@ export default function App() {
                     >
                       {!currentBusiness &&
                       resolvedScreen !== 'home' &&
-                      resolvedScreen !== 'preferences' ? (
+                      resolvedScreen !== 'preferences' &&
+                      !(isDevRuntime && (resolvedScreen === 'restructuring_review' || resolvedScreen === 'chart_catalog')) ? (
                         <div
                           role="status"
                           data-testid="no-business-fallback"

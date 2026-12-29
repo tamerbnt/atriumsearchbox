@@ -51,6 +51,8 @@ export const SettingsScreen = lazyNamed<any>(() => import('./SettingsScreen'), '
 export const PaywallScreen = lazyNamed<any>(() => import('./PaywallScreen'), 'PaywallScreen');
 export const CategoryHomeView = lazyNamed<any>(() => import('./home/CategoryHomeRouter'), 'CategoryHomeView');
 export const DashboardCatalogScreen = lazyNamed<any>(() => import('../dev/DashboardCatalogScreen'), 'DashboardCatalogScreen');
+export const RestructuringReviewStudio = lazyNamed<any>(() => import('../dev/reviewStudio/RestructuringReviewStudio'), 'RestructuringReviewStudio');
+export const OperationsControlsScreen = lazyNamed<any>(() => import('../controls/OperationsControlsScreen'), 'OperationsControlsScreen');
 export const FreelanceDashboardView = lazyNamed<any>(() => import('./freelance/FreelanceDashboardView'), 'FreelanceDashboardView');
 export const FreelanceClientsView = lazyNamed<any>(() => import('./freelance/FreelanceClientsView'), 'FreelanceClientsView');
 export const FreelanceDeliverablesView = lazyNamed<any>(() => import('./freelance/FreelanceDeliverablesView'), 'FreelanceDeliverablesView');

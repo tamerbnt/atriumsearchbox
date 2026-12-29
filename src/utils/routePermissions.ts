@@ -423,6 +423,7 @@ const PM_DIRECTION_ROUTES = new Set([
   'settings',
   'preferences',
   'bi_reports',
+  'operations_controls',
   'tasks',
   'website',
 ]);
@@ -449,6 +450,7 @@ const PM_ALL_CANDIDATE_ROUTES = new Set([
   'settings',
   'preferences',
   'bi_reports',
+  'operations_controls',
   'tasks',
   'website',
 ]);
@@ -456,9 +458,11 @@ const PM_ALL_CANDIDATE_ROUTES = new Set([
 function getExecutiveRoutesForCategory(category: string): Set<string> {
   if (category === 'project_milestone') return PM_DIRECTION_ROUTES;
   const execDef = getAllRolesForCategory(category).find((r) => r.isExecutive);
-  return new Set(
+  const routes = new Set(
     execDef?.allowedScreens || ['home', 'dashboard', 'settings', 'preferences']
   );
+  routes.add('operations_controls');
+  return routes;
 }
 
 function getScreenQueryOptions(
@@ -544,7 +548,9 @@ export function getDefaultScreenAccessMode(
 
   if (targetScreen === 'home') return 'full';
   if (!isKnownBusinessCategory(category)) return 'none';
-  if (targetScreen === 'chart_catalog') return options?.isDev ? 'full' : 'none';
+  if (targetScreen === 'chart_catalog' || targetScreen === 'restructuring_review') {
+    return options?.isDev ? 'full' : 'none';
+  }
 
   const hasIdentifiedRole = Boolean(
     state.currentUser ||
@@ -576,7 +582,9 @@ export function getDefaultScreenAccessMode(
     state.businessConfig &&
     targetScreen !== 'settings' &&
     targetScreen !== 'preferences' &&
-    targetScreen !== 'chart_catalog'
+    targetScreen !== 'operations_controls' &&
+    targetScreen !== 'chart_catalog' &&
+    targetScreen !== 'restructuring_review'
   ) {
     const capabilities = resolveCategoryCapabilities(
       ctx.category,
@@ -633,6 +641,18 @@ export function getDefaultScreenAccessMode(
   }
 
   if (targetScreen === 'settings') {
+    return 'none';
+  }
+
+  if (targetScreen === 'operations_controls') {
+    if (
+      ctx.isExecutive ||
+      roleDef?.isReadOnlyAuditor ||
+      roleDef?.biReportsDefault ||
+      canAccessStaffScreen(ctx.category, ctx.effectiveRole)
+    ) {
+      return readOnlyMode;
+    }
     return 'none';
   }
 
@@ -707,7 +727,9 @@ export function getScreenAccessMode(
 
   if (targetScreen === 'home') return 'full';
   if (!isKnownBusinessCategory(category)) return 'none';
-  if (targetScreen === 'chart_catalog') return options?.isDev ? 'full' : 'none';
+  if (targetScreen === 'chart_catalog' || targetScreen === 'restructuring_review') {
+    return options?.isDev ? 'full' : 'none';
+  }
 
   const hasIdentifiedRole = Boolean(
     state.currentUser ||
@@ -739,7 +761,9 @@ export function getScreenAccessMode(
     state.businessConfig &&
     targetScreen !== 'settings' &&
     targetScreen !== 'preferences' &&
-    targetScreen !== 'chart_catalog'
+    targetScreen !== 'operations_controls' &&
+    targetScreen !== 'chart_catalog' &&
+    targetScreen !== 'restructuring_review'
   ) {
     const capabilities = resolveCategoryCapabilities(
       ctx.category,
@@ -902,7 +926,8 @@ export function assertCanMutate(
     screenToCheck &&
     screenToCheck !== 'home' &&
     screenToCheck !== 'preferences' &&
-    screenToCheck !== 'chart_catalog'
+    screenToCheck !== 'chart_catalog' &&
+    screenToCheck !== 'restructuring_review'
   ) {
     const mode = getScreenAccessMode(ctx.category, state, screenToCheck);
     if (mode === 'view_only') {

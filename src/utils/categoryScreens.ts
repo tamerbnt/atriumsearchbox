@@ -90,6 +90,17 @@ function buildGestionTail(
         'التقارير المجمعة ومؤشرات الأداء.'
       ),
     },
+    {
+      id: 'operations_controls',
+      group: 'gestion',
+      iconKey: 'shield',
+      label: getScreenTitleRecord('membership_session', 'operations_controls'),
+      description: L(
+        'POS exception caps, COD risk gate, anomaly digests, SLAs, bulk pricing, offboarding, courier recon & fiscal checks.',
+        'Contrôles caisse, filtre COD, alertes anomalies, SLA, révision prix, départ équipe, recouvrement et contrôle fiscal.',
+        'ضوابط الصندوق، فلتر المرتجعات، تنبيهات الانحرافات، سرعة الرد، تعديل الأسعار، إنهاء الخدمة، مطابقة التوصيل والفحص الجبائي.'
+      ),
+    },
   ];
 }
 
@@ -839,7 +850,9 @@ export function isScreenValidForCategory(
   if (
     screenId === 'home' ||
     screenId === 'preferences' ||
-    screenId === 'chart_catalog'
+    screenId === 'operations_controls' ||
+    screenId === 'chart_catalog' ||
+    screenId === 'restructuring_review'
   ) {
     return true;
   }

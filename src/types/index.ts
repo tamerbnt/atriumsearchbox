@@ -9795,11 +9795,13 @@ export type ActiveScreen =
   | 'realestate_mandates'
   // Phase 2 Section 6.10 Unified BI & Executive Multi-Branch Workspace
   | 'bi_reports'
+  | 'operations_controls'
   // Atrium Tasks & Team Work + Category-Native Business Websites
   | 'tasks'
   | 'website'
-  // Dev-only Phase 1 Component Catalog
-  | 'chart_catalog';
+  // Dev-only Phase 1 Component Catalog & Restructuring Review Studio
+  | 'chart_catalog'
+  | 'restructuring_review';
 
 export interface PendingFacilitySwitchRequest {
   businessId: string;
